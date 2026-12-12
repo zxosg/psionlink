@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psionlink"
+version = "0.1.0"
+description = "Experimental EPOC32 file access through PLPtools ncpd"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+image = ["Pillow>=10.0,<13"]
+serial = ["pyserial>=3.5"]
+
+[project.scripts]
+psionlink = "psionlink.cli:main"
+
+[project.gui-scripts]
+psionlink-gui = "psionlink.gui:main"
+psionlink-commander = "psionlink.commander:main"
+
+[tool.setuptools.packages.find]
+include = ["psionlink*"]
+
+[tool.setuptools.package-data]
+"psionlink._vendor" = ["LICENSE.epoc-image-tools"]
